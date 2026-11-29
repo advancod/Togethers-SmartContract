@@ -118,19 +118,7 @@ contract Togethers is Administration {
     }
   }
 
-  /**
-   * @notice an admin of a group can give his power to an other member of the group
-   * @notice an admin of a group can add or remove a member of a group
-   * @param _groupID the group number concerned
-   * @param newOwner the address of the new owner
-   */
-  function transferGroupOwnership(uint _groupID, address newOwner) public
-  {
-    require(mappProfileInGroup[_groupID][msg.sender].owner == true);
-    require(mappProfileInGroup[_groupID][newOwner].isMember == true);
-    mappProfileInGroup[_groupID][msg.sender].owner = false;
-    mappProfileInGroup[_groupID][newOwner].owner = true;
-  }
+
 
   /**
    * @notice registering a user address with his username
