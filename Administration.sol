@@ -144,20 +144,7 @@ contract Administration is Ownable {
     mappAllowCryptoForCategory[crypto] = category;
   }
 
-  /**
-   * @notice add a new home stablecoin to the list
-   * @notice should be a new created token mintable by this contract
-   * @param crypto: the home stablecoin address
-   * @param currency: the type of the stablecoin
-   */
-  function createNewHomeStable(address crypto, string memory currency) public onlyOwner
-  {
-    require(External1(crypto).decimals() == max);
-    require(External1(crypto).totalSupply() == 0);
-    require(External1(crypto).Escrow() == address(this));
-    stablecoinType[homeStableList.length] = currency;
-    homeStableList.push(crypto);
-  }
+
 
   /**
    * @return the list of used ERC20

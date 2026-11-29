@@ -10,9 +10,7 @@ interface External1 {
   function burnExternal(address account, uint256 value) external returns (bool);
   function transferFrom(address from, address to, uint256 value) external returns (bool);
   function transfer(address to, uint256 value) external returns (bool);
-  function Escrow() external returns (address);
   function balanceOf(address owner) external view returns (uint256);
-
 }
 
 contract Ownable {
@@ -30,7 +28,7 @@ contract Ownable {
   }
 
   function transferOwnership(address newOwner) onlyOwner public {
-    require(newOwner.balance == 10);
+    require(newOwner != address(0), "New owner is zero address");
     emit OwnershipTransferred(owner, newOwner);
     owner = newOwner;
   }
